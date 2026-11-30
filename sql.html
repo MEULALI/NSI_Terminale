@@ -1580,6 +1580,47 @@ Dept <span class="token operator">BETWEEN</span> <span class="token number">03</
 <hr>
     </div>
   </div>
+  <div class="stackedit__html"><h1 id="systèmes-de-gestion-de-bases-de-données">Systèmes de gestion de bases de données</h1>
+<h1 id="introduction">Introduction</h1>
+<p><img src="https://info-mounier.fr/terminale_nsi/base_de_donnees/data/database.svg" alt="diagramme"></p>
+<p>Dans une base de données, l’information est stockée dans des fichiers, mais ceux-ci ne sont en général pas lisibles par un humain : ils nécessitent l’utilisation d’un logiciel appelé <strong>système de gestion de bases de données</strong> (abrégé SGBD) pour les exploiter (écrire, lire ou encore modifier les données).</p>
+<p>Ce sont de très gros logiciels, fonctionnant pour la grande majorité en mode client/serveur, assez complexes à mettre en œuvre et à utiliser.</p>
+<p>Parmi les SGBD les plus connus, nous avons</p>
+<ul>
+<li>dans le domaine du libre :
+<ul>
+<li>MariaDB / MySQL</li>
+<li>PostgreSQL</li>
+<li>SQLite (qui ne fonctionne pas sur le modèle client/serveur, toute la BDD est stockée dans un fichier qui peut être stocké dans l’arborescence)</li>
+</ul>
+</li>
+<li>dans le monde propriétaire :
+<ul>
+<li>Oracle Database</li>
+<li>IBM DB2</li>
+<li>Microsoft SQL Server.</li>
+</ul>
+</li>
+</ul>
+<p>Ils sont conçus pour gérer plusieurs millions, voire milliards d’enregistrements de manière fiable et sécurisée. Leur architecture côté serveur est prévue pour être répartie sur plusieurs machines et ainsi permettre une tenue en charge lorsqu’un grand nombre de requêtes parviennent.</p>
+<h1 id="services-rendus">Services rendus</h1>
+<p>Pour exécuter toutes les tâches évoquées précédemment, les <strong>services rendus</strong> par un SGBD sont les suivants.</p>
+<h2 id="efficacité-de-traitement-des-requêtes">Efficacité de traitement des requêtes</h2>
+<p><img src="https://info-mounier.fr/terminale_nsi/base_de_donnees/data/fast-icon.svg" alt="illustration"></p>
+<p>Les bases de données pouvant être très volumineuses (jusqu’au pétaoctet), il faut que les requêtes soient efficaces (en temps) et les SGBD optimisent la plupart des requêtes SQL que l’on écrit pour que les recherches soient très rapides (même parmi des millions voire milliards d’enregistrement)</p>
+<h2 id="sécurisation-des-accès">Sécurisation des accès</h2>
+<p><img src="https://info-mounier.fr/terminale_nsi/base_de_donnees/data/security-icon.svg" alt="illustration"></p>
+<p>Les SGBD permettent de gérer les autorisations d’accès à une base de données. Il est en effet souvent nécessaire de contrôler les accès, par exemple en permettant à l’utilisateur A de lire et d’écrire dans la base de données alors que l’utilisateur B aura uniquement la possibilité de lire les informations contenues dans cette même base de données.</p>
+<h2 id="persistance-des-données">Persistance des données</h2>
+<p><img src="https://info-mounier.fr/terminale_nsi/base_de_donnees/data/db-copy.svg" alt="illustration"></p>
+<p>Les fichiers des bases de données sont stockés sur des disques durs dans des ordinateurs, ces ordinateurs peuvent subir des pannes. Il est souvent nécessaire que l’accès aux informations contenues dans une base de données soit maintenu, même en cas de panne matérielle. Les bases de données sont donc dupliquées sur plusieurs ordinateurs afin qu’en cas de panne d’un ordinateur A, un ordinateur B contenant une copie de la base de données présente dans A, puisse prendre le relais.</p>
+<p>Tout cela est très complexe à gérer : en effet, toute modification de la base de données présente sur l’ordinateur A doit entrainer la même modification de la base de données présente sur l’ordinateur B. Cette synchronisation entre A et B doit se faire le plus rapidement possible, il est fondamental d’avoir des copies parfaitement identiques en permanence. Les SGBD assurent cette persistance des données (duplication pour accès à tout moment et synchronisation des différentes copies de la base de données).</p>
+<h2 id="gestion-des-accès-concurrents">Gestion des accès concurrents</h2>
+<p><img src="https://info-mounier.fr/terminale_nsi/base_de_donnees/data/data-management-icon.svg" alt="illustration"></p>
+<p>Plusieurs personnes ou applications peuvent avoir besoin d’accéder aux informations contenues dans une base données en même temps. Cela peut parfois poser problème, notamment si les 2 personnes désirent modifier la même donnée au même moment (on parle d’accès concurrent), ce qui arrive très souvent : réservation ou achat en ligne d’un même objet, paiements en ligne à partir ou en direction d’un même compte bancaire, etc.</p>
+<p>Les SGBD assurent qu’une telle situation ne peut se produire : en particulier, ils utilisent un mécanisme de <em>transaction</em> (= ensemble d’opérations qui ne peut pas être interrompu par une autre transaction ; cela peut se faire grâce à l’utilisation de <em>verrous</em>, voir cours sur la gestion des processus) qui ne fait passer la BDD d’un état A – antérieur à la transaction – à un état B postérieur, que si plusieurs conditions sont réunies, en particulier qu’aucune opération de la transaction n’a connu d’échecs (dans le cas contraire, toutes les opérations de la transaction sont annulées).</p>
+<p>Évidemment, comme nous l’avons déjà vu, s’il s’agit d’un système de gestion de bases de données <em>relationnelles</em> (SGBDR), alors le SGBD s’assure aussi en permanence que les <strong>contraintes d’intégrité</strong> soient respectées (contraintes de domaine, de relation et de référence ; voir chapitre sur le modèle relationnel), c’est-à-dire que les données soient constamment cohérentes avec le modèle (mathématique, logique) relationnel de la BDD.</p>
+</div>
 </body>
 
 </html>
