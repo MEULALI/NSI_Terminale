@@ -1578,9 +1578,12 @@ Dept <span class="token operator">BETWEEN</span> <span class="token number">03</
 <li>Site <a href="https://sql.sh/">https://sql.sh/</a> sur le langage SQL.</li>
 </ul>
 <hr>
-    </div>
-  </div>
-  <div class="stackedit__html"><h1 id="systèmes-de-gestion-de-bases-de-données">Systèmes de gestion de bases de données</h1>
+      
+
+
+
+      
+  <h1 id="systèmes-de-gestion-de-bases-de-données">Systèmes de gestion de bases de données</h1>
 <h1 id="introduction">Introduction</h1>
 <p><img src="https://info-mounier.fr/terminale_nsi/base_de_donnees/data/database.svg" alt="diagramme"></p>
 <p>Dans une base de données, l’information est stockée dans des fichiers, mais ceux-ci ne sont en général pas lisibles par un humain : ils nécessitent l’utilisation d’un logiciel appelé <strong>système de gestion de bases de données</strong> (abrégé SGBD) pour les exploiter (écrire, lire ou encore modifier les données).</p>
@@ -1620,7 +1623,8 @@ Dept <span class="token operator">BETWEEN</span> <span class="token number">03</
 <p>Plusieurs personnes ou applications peuvent avoir besoin d’accéder aux informations contenues dans une base données en même temps. Cela peut parfois poser problème, notamment si les 2 personnes désirent modifier la même donnée au même moment (on parle d’accès concurrent), ce qui arrive très souvent : réservation ou achat en ligne d’un même objet, paiements en ligne à partir ou en direction d’un même compte bancaire, etc.</p>
 <p>Les SGBD assurent qu’une telle situation ne peut se produire : en particulier, ils utilisent un mécanisme de <em>transaction</em> (= ensemble d’opérations qui ne peut pas être interrompu par une autre transaction ; cela peut se faire grâce à l’utilisation de <em>verrous</em>, voir cours sur la gestion des processus) qui ne fait passer la BDD d’un état A – antérieur à la transaction – à un état B postérieur, que si plusieurs conditions sont réunies, en particulier qu’aucune opération de la transaction n’a connu d’échecs (dans le cas contraire, toutes les opérations de la transaction sont annulées).</p>
 <p>Évidemment, comme nous l’avons déjà vu, s’il s’agit d’un système de gestion de bases de données <em>relationnelles</em> (SGBDR), alors le SGBD s’assure aussi en permanence que les <strong>contraintes d’intégrité</strong> soient respectées (contraintes de domaine, de relation et de référence ; voir chapitre sur le modèle relationnel), c’est-à-dire que les données soient constamment cohérentes avec le modèle (mathématique, logique) relationnel de la BDD.</p>
-</div>
+  </div>
+  </div>
 </body>
 
 </html>
